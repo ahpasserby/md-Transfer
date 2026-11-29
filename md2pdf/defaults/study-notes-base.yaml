@@ -18,7 +18,7 @@ variables:
   toccolor: NoteInk
   toc-title: 目录
   header-includes: |
-    \usepackage{titlesec,fancyhdr,fvextra,needspace,tcolorbox}
+    \usepackage{titlesec,fancyhdr,fvextra,tcolorbox}
     \tcbuselibrary{breakable,skins}
     \definecolor{NoteInk}{HTML}{292D3E}
     \definecolor{NoteBlue}{HTML}{435AF0}
@@ -50,7 +50,9 @@ variables:
     \renewcommand{\arraystretch}{1.16}
     \setlength{\emergencystretch}{2em}
     \tcbset{note listing title/.style={title={#1}}}
-    \newtcolorbox{NoteListing}[1]{enhanced,breakable,frame hidden,boxrule=0pt,
+    % Let a listing after a heading use the space left on the current page.
+    \newtcolorbox{NoteListing}[1]{enhanced,breakable,ignore nobreak,lines before break=1,
+      frame hidden,boxrule=0pt,
       boxsep=0pt,arc=5pt,outer arc=5pt,colback=NoteCard,colupper=NoteText,
       colbacktitle=NoteBar,coltitle=NoteText,fonttitle=\sffamily\small\bfseries,
       note listing title={#1},toptitle=4pt,bottomtitle=4pt,lefttitle=9pt,titlerule=0pt,

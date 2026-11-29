@@ -80,13 +80,13 @@ have "$tex" || die "XeLaTeX is missing. Set xelatex in config.local.json."
 if [[ $tex == */* ]]; then export PATH="$(dirname "$tex"):$PATH"; fi
 if [[ $platform == mac ]] && have tlmgr; then
   tex_packages=()
-  for pair in 'lmodern.sty:lm' 'xeCJK.sty:xecjk' 'fvextra.sty:fvextra' 'needspace.sty:needspace' 'titlesec.sty:titlesec' 'tcolorbox.sty:tcolorbox' 'eso-pic.sty:eso-pic' 'FandolHei-Regular.otf:fandol' 'texgyretermes-regular.otf:tex-gyre'; do
+  for pair in 'lmodern.sty:lm' 'xeCJK.sty:xecjk' 'fvextra.sty:fvextra' 'titlesec.sty:titlesec' 'tcolorbox.sty:tcolorbox' 'eso-pic.sty:eso-pic' 'FandolHei-Regular.otf:fandol' 'texgyretermes-regular.otf:tex-gyre'; do
     kpsewhich "${pair%:*}" >/dev/null || tex_packages+=("${pair#*:}")
   done
   if (( ${#tex_packages[@]} )); then as_root "$(command -v tlmgr)" install "${tex_packages[@]}"; fi
 fi
 missing=()
-for file in lmodern.sty xeCJK.sty fvextra.sty needspace.sty titlesec.sty tcolorbox.sty eso-pic.sty FandolHei-Regular.otf texgyretermes-regular.otf; do
+for file in lmodern.sty xeCJK.sty fvextra.sty titlesec.sty tcolorbox.sty eso-pic.sty FandolHei-Regular.otf texgyretermes-regular.otf; do
   kpsewhich "$file" >/dev/null || missing+=("$file")
 done
 if (( ${#missing[@]} )); then

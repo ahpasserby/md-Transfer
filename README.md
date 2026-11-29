@@ -7,7 +7,7 @@
 在 macOS（已安装 Homebrew）或 Debian 12/13（amd64、arm64）上，用 Git 克隆项目并运行安装脚本。
 
 ```sh
-git clone --depth 1 --branch v1.1.0 https://github.com/ahpasserby/md-Transfer.git
+git clone --depth 1 --branch v1.1.1 https://github.com/ahpasserby/md-Transfer.git
 cd md-Transfer
 ./install.sh
 export PATH="$HOME/.local/bin:$PATH"
@@ -29,7 +29,7 @@ md2pdf '课堂笔记.md' -o '课堂讲义.pdf'
 | 输出 | 排版规则 |
 | --- | --- |
 | PPT | 单独一行的 `***` 或一级标题 `#` 开新页。正文先左后右，当前栏放不下的代码块尽量整块移到下一栏。默认 PPTX 每页是一张高清图。 |
-| PDF | 正文按 A4 单栏自然分页。`***` 显示分隔线，一级标题接着正文排。正文和代码可选中，代码框从第一行代码开始。 |
+| PDF | 正文按 A4 单栏自然分页。`***` 显示分隔线，一级标题接着正文排。正文和代码可选中。长代码块从当前页开始，在页底按行拆开，下一页继续编号。 |
 
 PPT 也支持 `--theme dracula` 和 `--theme study`。更多参数见 [PPT 使用指南](md2ppt/README.md)。
 

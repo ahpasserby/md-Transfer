@@ -90,9 +90,6 @@ function Blocks(blocks)
   for i, block in ipairs(blocks) do
     local next_block = blocks[i+1]
     if block.t == "Para" and next_block and next_block.t == "CodeBlock" then
-      if #pandoc.utils.stringify(block) < 240 then
-        result:insert(pandoc.RawBlock("latex", "\\Needspace{7\\baselineskip}"))
-      end
       local lead = block.content[1]
       if lead and lead.t == "Str" and lead.text == "--" then
         local inlines = pandoc.List()

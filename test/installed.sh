@@ -59,3 +59,4 @@ image = check_output(["pdftoppm", "-f", "1", "-l", "1", "-singlefile", "-scale-t
 assert image.count(bytes((1, 22, 39))) > 5000, "missing Night Owl canvas"
 print("OK: two PPT slides, one A4 Night Owl PDF, Unicode paths and code highlighting")
 PY
+python3 "$project/test/pdf-code-breaks.py"
