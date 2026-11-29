@@ -19,13 +19,16 @@ if output.resolve() == source.resolve():
 
 resources = os.pathsep.join(dict.fromkeys([str(source.absolute().parent), str(Path.cwd())]))
 data_dir = Path(__file__).resolve().parent
-preset = data_dir / "defaults" / "study-notes.yaml"
+defaults = data_dir / "defaults"
 settings = load_settings()
 pandoc = settings["pandoc"]
 engine = settings["xelatex"]
 if os.path.isabs(engine):
     os.environ["PATH"] = os.path.dirname(engine) + os.pathsep + os.environ.get("PATH", "")
 os.execvp(pandoc, [
-    pandoc, "--data-dir", str(data_dir), "-d", str(preset), "--pdf-engine", engine, "-t", "pdf",
+    pandoc, "--data-dir", str(data_dir),
+    "-d", str(defaults / "study-notes-base.yaml"),
+    "-d", str(defaults / "study-notes" / "night-owl.yaml"),
+    "--pdf-engine", engine, "-t", "pdf",
     "--resource-path", resources, "-o", str(output), "--", str(source),
 ])

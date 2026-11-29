@@ -1,0 +1,5 @@
+syntax-highlighting: "${.}/night-owl.theme"
+filters:
+  - "${.}/night-owl.lua"
+include-in-header:
+  - "${.}/night-owl.tex"

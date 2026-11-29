@@ -3,6 +3,8 @@ set -euo pipefail
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 cd "$work"
+export XDG_DATA_HOME="$work/data"
+mkdir -p "$XDG_DATA_HOME"
 mkdir '课堂 Notes'
 cat > '课堂 Notes/示例.md' <<'MD'
 # 第一节
