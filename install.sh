@@ -48,7 +48,7 @@ else
   [[ -f /etc/debian_version ]] || die "The Linux installer requires Debian with apt."
   packages=()
   recent_node || packages+=(nodejs npm)
-  for pkg in texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-recommended fonts-texgyre fonts-noto-cjk ca-certificates; do
+  for pkg in texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-recommended lmodern fonts-texgyre fonts-noto-cjk ca-certificates; do
     if [[ $(dpkg-query -W -f='${db:Status-Status}' "$pkg" 2>/dev/null || true) != installed ]]; then packages+=("$pkg"); fi
   done
   if [[ -z $browser ]] && ! have chromium && ! have google-chrome && ! have firefox; then packages+=(chromium); fi
@@ -78,13 +78,13 @@ have "$tex" || die "XeLaTeX is missing. Set xelatex in config.local.json."
 if [[ $tex == */* ]]; then export PATH="$(dirname "$tex"):$PATH"; fi
 if [[ $platform == mac ]] && have tlmgr; then
   tex_packages=()
-  for pair in 'xeCJK.sty:xecjk' 'fvextra.sty:fvextra' 'needspace.sty:needspace' 'titlesec.sty:titlesec' 'tcolorbox.sty:tcolorbox' 'eso-pic.sty:eso-pic' 'FandolHei-Regular.otf:fandol' 'texgyreheros-regular.otf:tex-gyre'; do
+  for pair in 'lmodern.sty:lm' 'xeCJK.sty:xecjk' 'fvextra.sty:fvextra' 'needspace.sty:needspace' 'titlesec.sty:titlesec' 'tcolorbox.sty:tcolorbox' 'eso-pic.sty:eso-pic' 'FandolHei-Regular.otf:fandol' 'texgyreheros-regular.otf:tex-gyre'; do
     kpsewhich "${pair%:*}" >/dev/null || tex_packages+=("${pair#*:}")
   done
   if (( ${#tex_packages[@]} )); then as_root "$(command -v tlmgr)" install "${tex_packages[@]}"; fi
 fi
 missing=()
-for file in xeCJK.sty fvextra.sty needspace.sty titlesec.sty tcolorbox.sty eso-pic.sty FandolHei-Regular.otf texgyreheros-regular.otf texgyrecursor-regular.otf; do
+for file in lmodern.sty xeCJK.sty fvextra.sty needspace.sty titlesec.sty tcolorbox.sty eso-pic.sty FandolHei-Regular.otf texgyreheros-regular.otf texgyrecursor-regular.otf; do
   kpsewhich "$file" >/dev/null || missing+=("$file")
 done
 if (( ${#missing[@]} )); then
