@@ -38,6 +38,7 @@ section .study-code-label {
   font: 600 14px/20px var(--study-body-fonts, sans-serif);
   margin: 0 0 2px;
 }
+section :not(pre) > code { font-family: var(--study-code-fonts, monospace); }
 section pre, section pre code {
   box-sizing: border-box;
   font: 16px/20px var(--study-code-fonts, monospace);

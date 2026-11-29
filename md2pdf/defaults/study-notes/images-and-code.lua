@@ -4,8 +4,12 @@ function Meta(meta)
   if FORMAT ~= "latex" then return end
   local settings_script = script_dir .. "/../../../settings.py"
   local settings = pandoc.json.decode(pandoc.pipe("python3", {settings_script}, ""))
+  local body = settings.pdfMainFont
+  if body == "Times New Roman" and pandoc.pipe("fc-list", {"-f", "%{family}", ":family=Times New Roman"}, "") == "" then
+    body = "texgyretermes-regular.otf"
+  end
   local fonts = {
-    mainfont = settings.pdfMainFont, sansfont = settings.pdfMainFont,
+    mainfont = body, sansfont = body,
     monofont = settings.pdfMonoFont, CJKmainfont = settings.pdfCjkFont,
     CJKsansfont = settings.pdfCjkFont, CJKmonofont = settings.pdfCjkFont
   }

@@ -1,17 +1,19 @@
 # md-Transfer
 
-用同一份 Markdown 生成两种 Night Owl 文档。**PPT** 是 16:9 双栏课件，**PDF** 是适合连续阅读的 A4 单栏笔记。两者都使用深海蓝底色、细星点和字符流星，代码保留语法高亮。
+用同一份 Markdown 生成两种 Night Owl 文档。**PPT** 是 16:9 双栏课件，**PDF** 是适合连续阅读的 A4 单栏笔记。两者都使用深海蓝底色、细星点和字符流星，英文正文和标题使用 Times New Roman，代码使用 JetBrains Mono 并保留语法高亮。
 
 ## 安装
 
 在 macOS（已安装 Homebrew）或 Debian 12/13（amd64、arm64）上，用 Git 克隆项目并运行安装脚本。
 
 ```sh
-git clone --depth 1 --branch v1.0.0 https://github.com/ahpasserby/md-Transfer.git
+git clone --depth 1 --branch v1.1.0 https://github.com/ahpasserby/md-Transfer.git
 cd md-Transfer
 ./install.sh
 export PATH="$HOME/.local/bin:$PATH"
 ```
+
+系统缺少 Times New Roman 时，优先使用 TeX Gyre Termes。安装 Times New Roman 后，重新导出即可使用该字体。安装器会补齐 JetBrains Mono。
 
 安装器会检查 Node.js、Python 3、浏览器、Pandoc 和 XeLaTeX，安装缺少的依赖，并将两个命令链接到 `~/.local/bin`。首次安装 TeX 会下载较大的字体与排版包，系统包管理器可能要求管理员权限。保留克隆目录，以便命令持续读取其中的主题和预设。如果新开的终端找不到命令，把上面的 `export PATH` 加入 shell 启动文件。
 
@@ -47,7 +49,7 @@ PPT 也支持 `--theme dracula` 和 `--theme study`。更多参数见 [PPT 使�
 | `binDir` | 安装命令的目录。改动后重跑安装器，也可以在安装时指定 `MD_TRANSFER_BIN_DIR`。 |
 | `pandoc`、`xelatex` | PDF 工具的命令名或可执行文件路径。 |
 | `browser`、`browserPath` | PPT 浏览器类型（`auto`、`chrome`、`edge`、`firefox`）和可选的可执行文件路径。 |
-| `pdfMainFont`、`pdfMonoFont`、`pdfCjkFont` | PDF 正文、代码和中文字体。默认使用 TeX Live 提供的 TeX Gyre 和 Fandol。 |
+| `pdfMainFont`、`pdfMonoFont`、`pdfCjkFont` | PDF 正文、代码和中文字体。默认分别使用 Times New Roman、JetBrains Mono 和 Fandol 黑体。 |
 | `pptBodyFonts`、`pptCodeFonts` | PPT 正文和代码的字体回退顺序。 |
 
 也可用 `MD_TRANSFER_CONFIG` 指定其他覆盖文件。可执行文件路径支持 `~`。相对路径按配置文件所在目录解析。

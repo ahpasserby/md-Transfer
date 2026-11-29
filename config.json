@@ -4,9 +4,9 @@
   "xelatex": "xelatex",
   "browser": "auto",
   "browserPath": "",
-  "pdfMainFont": "texgyreheros-regular.otf",
-  "pdfMonoFont": "texgyrecursor-regular.otf",
+  "pdfMainFont": "Times New Roman",
+  "pdfMonoFont": "JetBrains Mono",
   "pdfCjkFont": "FandolHei-Regular.otf",
-  "pptBodyFonts": ["Noto Sans CJK SC", "sans-serif"],
-  "pptCodeFonts": ["DejaVu Sans Mono", "monospace"]
+  "pptBodyFonts": ["Times New Roman", "TeX Gyre Termes", "Times", "Noto Sans CJK SC", "PingFang SC", "serif"],
+  "pptCodeFonts": ["JetBrains Mono", "DejaVu Sans Mono", "monospace"]
 }
