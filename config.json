@@ -1,0 +1,12 @@
+{
+  "binDir": "~/.local/bin",
+  "pandoc": "pandoc",
+  "xelatex": "xelatex",
+  "browser": "auto",
+  "browserPath": "",
+  "pdfMainFont": "texgyreheros-regular.otf",
+  "pdfMonoFont": "texgyrecursor-regular.otf",
+  "pdfCjkFont": "FandolHei-Regular.otf",
+  "pptBodyFonts": ["Noto Sans CJK SC", "sans-serif"],
+  "pptCodeFonts": ["DejaVu Sans Mono", "monospace"]
+}

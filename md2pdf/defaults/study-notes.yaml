@@ -1,0 +1,7 @@
+defaults:
+  - study-notes-base.yaml
+syntax-highlighting: "${.}/study-notes/night-owl.theme"
+filters:
+  - "${.}/study-notes/night-owl.lua"
+include-in-header:
+  - "${.}/study-notes/night-owl.tex"

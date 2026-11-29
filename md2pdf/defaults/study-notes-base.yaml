@@ -1,0 +1,68 @@
+from: markdown-smart
+pdf-engine: xelatex
+standalone: true
+syntax-highlighting: "${.}/study-notes/blue.theme"
+filters:
+  - "${.}/study-notes/images-and-code.lua"
+syntax-definitions:
+  - "${.}/study-notes/mysql-query.xml"
+  - "${.}/study-notes/mysql-console.xml"
+variables:
+  papersize: a4
+  fontsize: 11pt
+  geometry: [left=24mm, right=24mm, top=23mm, bottom=24mm, headheight=14pt, headsep=6mm, footskip=11mm]
+  linestretch: 1.14
+  colorlinks: true
+  linkcolor: NoteBlue
+  urlcolor: NoteBlue
+  toccolor: NoteInk
+  toc-title: 目录
+  header-includes: |
+    \usepackage{titlesec,fancyhdr,fvextra,needspace,tcolorbox}
+    \tcbuselibrary{breakable,skins}
+    \definecolor{NoteInk}{HTML}{292D3E}
+    \definecolor{NoteBlue}{HTML}{435AF0}
+    \definecolor{NoteMute}{HTML}{586078}
+    \definecolor{NoteCard}{HTML}{292D3E}
+    \definecolor{NoteBar}{HTML}{252938}
+    \definecolor{NoteText}{HTML}{A6ACCD}
+    \definecolor{NoteLine}{HTML}{8088AA}
+    \newcommand{\NoteLabel}[1]{\textcolor{NoteBlue}{\sffamily\bfseries #1}}
+    \makeatletter
+    \renewcommand{\maketitle}{%
+      \thispagestyle{plain}%
+      {\noindent\raggedright\sffamily\bfseries\fontsize{25}{32}\selectfont\color{NoteInk}\@title\par}%
+      \ifx\@author\@empty\else{\small\sffamily\color{NoteMute}\@author\par}\fi
+      \ifx\@date\@empty\else{\small\sffamily\color{NoteMute}\@date\par}\fi
+      \vspace{.5em}{\color{NoteBlue}\hrule height 1pt}\vspace{.65em}}
+    \pagestyle{fancy}\fancyhf{}
+    \fancyhead[L]{\footnotesize\sffamily\color{NoteMute}\nouppercase{\leftmark}}
+    \fancyfoot[R]{\small\sffamily\color{NoteMute}\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\small\sffamily\color{NoteMute}\thepage}}
+    \makeatother
+    \titleformat{\section}{\sffamily\bfseries\Large\color{NoteBlue}}{\thesection}{.5em}{}
+    \titleformat{\subsection}{\sffamily\bfseries\large\color{NoteBlue}}{\thesubsection}{.5em}{}
+    \titleformat{\subsubsection}{\sffamily\bfseries\normalsize\color{NoteInk}}{\thesubsubsection}{.5em}{}
+    \titlespacing*{\section}{0pt}{2.3ex plus .4ex}{.8ex}
+    \titlespacing*{\subsection}{0pt}{1.9ex plus .4ex}{.6ex}
+    \titlespacing*{\subsubsection}{0pt}{1.5ex plus .3ex}{.5ex}
+    \renewcommand{\arraystretch}{1.16}
+    \setlength{\emergencystretch}{2em}
+    \tcbset{note listing title/.style={title={#1}}}
+    \newtcolorbox{NoteListing}[1]{enhanced,breakable,frame hidden,boxrule=0pt,
+      boxsep=0pt,arc=5pt,outer arc=5pt,colback=NoteCard,colupper=NoteText,
+      colbacktitle=NoteBar,coltitle=NoteText,fonttitle=\sffamily\small\bfseries,
+      note listing title={#1},toptitle=4pt,bottomtitle=4pt,lefttitle=9pt,titlerule=0pt,
+      left=8pt,right=8pt,top=6pt,bottom=6pt,pad at break*=4pt,
+      before skip=14pt,after skip=10pt}
+    \fvset{formatcom=\color{NoteText}\xeCJKVerbAddon,baselinestretch=1.05,
+      numbers=left,firstnumber=1,numberblanklines=true,numbersep=8pt,xleftmargin=21pt,
+      breaklines,breakanywhere,breaksymbolleft={},fontsize=\small}
+    \renewcommand{\theFancyVerbLine}{\textcolor{NoteLine}{\normalfont\ttfamily\scriptsize\arabic{FancyVerbLine}}}
+    \makeatletter
+    \@ifundefined{Shaded}{}{\renewenvironment{Shaded}{}{}}
+    \@ifundefined{Highlighting}{}{\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}}
+    \RecustomVerbatimEnvironment{verbatim}{Verbatim}{}
+    \makeatother
+    \AtBeginDocument{\thispagestyle{plain}\raggedbottom\widowpenalty=8000\clubpenalty=8000}

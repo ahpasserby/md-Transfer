@@ -1,0 +1,20 @@
+/* @theme study */
+/* @auto-scaling fittingHeader */
+@import 'default';
+@import 'study-layout';
+
+section { background: white; color: #172e45; }
+section :is(h1, h2, h3, h4, h5, h6) { color: #145b9f; }
+section .study-chapter { color: #536d82; }
+section .study-code-label { color: #49647e; }
+section pre, section pre code { background: #1b2c40; color: #edf4ff; }
+section pre code [class^="hljs-"] { color: #edf4ff; }
+section pre code .hljs-keyword, section pre code .hljs-type,
+section pre code .hljs-selector-tag { color: #99c8ff; }
+section pre code .hljs-string, section pre code .hljs-regexp,
+section pre code .hljs-attribute { color: #b1e2c0; }
+section pre code .hljs-number, section pre code .hljs-literal,
+section pre code .hljs-built_in, section pre code .hljs-title { color: #ffcf96; }
+section pre code .hljs-comment, section pre code .hljs-quote { color: #b4c4d3; }
+section pre code .study-prompt { color: #a4dbed; }
+section strong { color: #175f9e; }

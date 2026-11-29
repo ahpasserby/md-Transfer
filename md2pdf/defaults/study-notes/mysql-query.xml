@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<language name="MySQL Query" id="mysql-query" extensions="*.mysql-query" section="Database" version="1" kateversion="5.0" casesensitive="true">
+  <highlighting>
+    <contexts>
+      <context name="Query" attribute="Normal" lineEndContext="#stay">
+        <RegExpr String="(?i:\b(?:current_date|current_time|current_timestamp|left|right))(?=\s*\()" attribute="Function" context="#stay"/>
+        <RegExpr String="(?i:\binterval)\b(?=\s+[+-]?\d+(?:\.\d+)?\s+\w+)" attribute="Keyword" context="Literal interval"/>
+        <IncludeRules context="##SQL (MySQL)"/>
+      </context>
+      <context name="Literal interval" attribute="Normal" lineEndContext="#pop">
+        <DetectSpaces/>
+        <RegExpr String="[+-]?\d+(?:\.\d+)?" attribute="Number" context="#stay"/>
+        <RegExpr String="\w+" attribute="Unit" context="#pop"/>
+      </context>
+    </contexts>
+    <itemDatas>
+      <itemData name="Normal" defStyleNum="dsNormal"/>
+      <itemData name="Keyword" defStyleNum="dsKeyword"/>
+      <itemData name="Number" defStyleNum="dsDecVal"/>
+      <itemData name="Unit" defStyleNum="dsDataType"/>
+      <itemData name="Function" defStyleNum="dsFunction"/>
+    </itemDatas>
+  </highlighting>
+</language>

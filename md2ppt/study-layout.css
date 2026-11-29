@@ -1,0 +1,50 @@
+/* @theme study-layout */
+
+section {
+  box-sizing: border-box;
+  width: 1280px;
+  height: 720px;
+  display: block;
+  padding: 36px 52px;
+  font: 23px/1.35 var(--study-body-fonts, sans-serif);
+}
+section h1, section h2, section h3, section h4, section h5, section h6 {
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+  line-height: 1.2;
+}
+section h1 { font-size: 38px; }
+section h2 { font-size: 29px; }
+section h3, section h4, section h5, section h6 { font-size: 25px; }
+section p, section ol, section ul, section table, section blockquote { margin: 0 0 10px; }
+section li + li { margin-top: 0; }
+section img { object-fit: contain; max-width: 100%; max-height: 280px; vertical-align: middle; }
+section > h1:first-child + img:last-child,
+section > h1:first-child + p:last-child > img:only-child { width: 100%; max-height: 500px; }
+section .study-chapter {
+  position: absolute;
+  top: 10px;
+  left: 52px;
+  font-size: 15px;
+}
+section:has(> .study-columns) { align-content: start; text-align: left; }
+section .study-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: start; }
+section .study-column { min-width: 0; display: flow-root; overflow-wrap: anywhere; }
+section .study-column img { max-height: 220px; }
+section .study-column table { display: table; table-layout: fixed; width: 100%; }
+section .study-column hr { height: 1px; padding: 0; margin: 10px 0; }
+section .study-code-label {
+  font: 600 14px/20px var(--study-body-fonts, sans-serif);
+  margin: 0 0 2px;
+}
+section pre, section pre code {
+  box-sizing: border-box;
+  font: 16px/20px var(--study-code-fonts, monospace);
+  white-space: break-spaces;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+}
+section pre { margin: 0 0 10px; padding: 0; border: 0; border-radius: 8px; }
+section pre code { display: block; padding: 7px 12px; }
+section table { font-size: 21px; }

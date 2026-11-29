@@ -1,0 +1,113 @@
+/* @theme dracula */
+/* Classroom adaptation of Daniel Nicolas Gisolfi's Dracula for Marp.
+   Upstream palette and syntax colors, dracula/marp @ 4e5e0fc. See Dracula-LICENSE. */
+@import 'study';
+
+section {
+  --dracula-background: #282a36;
+  --dracula-current-line: #44475a;
+  --dracula-foreground: #f8f8f2;
+  --dracula-comment: #6272a4;
+  --dracula-cyan: #8be9fd;
+  --dracula-green: #50fa7b;
+  --dracula-orange: #ffb86c;
+  --dracula-pink: #ff79c6;
+  --dracula-purple: #bd93f9;
+  --dracula-red: #ff5555;
+  --dracula-yellow: #f1fa8c;
+
+  background: var(--dracula-background);
+  color: var(--dracula-foreground);
+}
+
+section h1, section h2, section h3, section h4, section h5, section h6 { color: var(--dracula-pink); }
+section strong { color: var(--dracula-purple); }
+section li, section .study-prompt { color: var(--dracula-cyan); }
+section a, section mark { color: var(--dracula-pink); }
+section blockquote { color: var(--dracula-orange); }
+section .study-chapter, section .study-code-label { color: #c0c4d9; }
+section pre, section pre code, section :not(pre) > code {
+  background: var(--dracula-current-line);
+  color: var(--dracula-green);
+}
+section pre code, section pre code [class^="hljs-"] { color: var(--dracula-foreground); }
+section pre code .study-prompt { color: var(--dracula-cyan); }
+section table tr { background: var(--dracula-background); color: var(--dracula-foreground); }
+section table thead th { background: var(--dracula-current-line); color: var(--dracula-yellow); }
+section table tbody tr:nth-child(even) { background: var(--dracula-current-line); }
+section table :is(th, td) { border-color: var(--dracula-comment); }
+/* Tables pasted as transparent screenshots often have black lettering. */
+section > img, section > p > img:only-child,
+section .study-column > img, section .study-column > p > img:only-child { background-color: white; }
+
+section pre code .hljs,
+section pre code .hljs-subst,
+section pre code .hljs-typing,
+section pre code .hljs-variable,
+section pre code .hljs-template-variable {
+  color: var(--dracula-foreground);
+}
+
+section pre code .hljs-comment,
+section pre code .hljs-quote,
+section pre code .hljs-deletion {
+  color: var(--dracula-comment);
+}
+
+section pre code .hljs-meta .hljs-doctag,
+section pre code .hljs-built_in,
+section pre code .hljs-selector-tag,
+section pre code .hljs-section,
+section pre code .hljs-link,
+section pre code .hljs-class {
+  color: var(--dracula-cyan);
+}
+
+section pre code .hljs-title {
+  color: var(--dracula-green);
+}
+
+section pre code .hljs-params {
+  color: var(--dracula-orange);
+}
+
+section pre code .hljs-keyword {
+  color: var(--dracula-pink);
+}
+
+section pre code .hljs-literal,
+section pre code .hljs-number {
+  color: var(--dracula-purple);
+}
+
+section pre code .hljs-regexp {
+  color: var(--dracula-red);
+}
+
+section pre code .hljs-string,
+section pre code .hljs-name,
+section pre code .hljs-type,
+section pre code .hljs-attr,
+section pre code .hljs-symbol,
+section pre code .hljs-bullet,
+section pre code .hljs-addition,
+section pre code .hljs-template-tag {
+  color: var(--dracula-yellow);
+}
+
+section pre code .hljs-keyword,
+section pre code .hljs-selector-tag,
+section pre code .hljs-literal,
+section pre code .hljs-title,
+section pre code .hljs-section,
+section pre code .hljs-doctag,
+section pre code .hljs-type,
+section pre code .hljs-name,
+section pre code .hljs-strong {
+  font-weight: bold;
+}
+
+section pre code .hljs-params,
+section pre code .hljs-emphasis {
+  font-style: italic;
+}

@@ -1,0 +1,33 @@
+\usepackage{eso-pic,graphicx}
+\definecolor{NoteCanvas}{HTML}{011627}
+\definecolor{NoteInk}{HTML}{D6DEEB}
+\definecolor{NoteBlue}{HTML}{82AAFF}
+\definecolor{NoteMint}{HTML}{7FDBCA}
+\definecolor{NoteMute}{HTML}{A6BACC}
+\definecolor{NoteCard}{HTML}{0B253A}
+\tcbset{note listing title/.style={notitle}}
+\colorlet{NoteText}{NoteInk}
+\colorlet{NoteLine}{NoteMute}
+\renewcommand{\NoteLabel}[1]{\textcolor{NoteMint}{\sffamily\bfseries #1}}
+\newcommand{\NotePicture}[1]{\begingroup\setlength{\fboxsep}{0pt}\colorbox{white}{#1}\endgroup}
+
+\pagecolor{NoteCanvas}
+\makeatletter
+\AtBeginDocument{\color{NoteInk}\global\let\default@color\current@color}
+\makeatother
+
+% Crop the original widescreen artwork into the two paper margins.
+% Both strips scale with the page width so the glyphs keep their proportions.
+\AddToShipoutPictureBG{\AtPageLowerLeft{%
+  \begin{tikzpicture}[overlay,inner sep=0pt,outer sep=0pt]
+    \begin{scope}
+      \clip (0,\paperheight) rectangle (\paperwidth,\dimexpr\paperheight-22mm\relax);
+      \node[anchor=north west] at (0,\paperheight)
+        {\includegraphics[width=\paperwidth]{night-owl-stars.png}};
+    \end{scope}
+    \begin{scope}
+      \clip (0,0) rectangle (\paperwidth,20mm);
+      \node[anchor=south west] at (0,0)
+        {\includegraphics[width=\paperwidth]{night-owl-stars.png}};
+    \end{scope}
+  \end{tikzpicture}}}

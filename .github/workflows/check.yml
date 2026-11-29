@@ -1,0 +1,16 @@
+name: Install and export
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  debian:
+    runs-on: ubuntu-latest
+    container: debian:bookworm
+    timeout-minutes: 25
+    steps:
+      - name: Install checkout and PDF inspection tools
+        run: apt-get update && apt-get install -y --no-install-recommends ca-certificates git poppler-utils
+      - uses: actions/checkout@v4
+      - run: ./install.sh
+      - run: npm --prefix md2ppt test
+      - run: PATH="$HOME/.local/bin:$PATH" ./test/installed.sh

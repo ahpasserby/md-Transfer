@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<language name="MySQL Console" id="mysql-console" extensions="*.mysql-console" section="Database" version="2" kateversion="5.0" casesensitive="true">
+  <highlighting>
+    <contexts>
+      <context name="Output" attribute="Output" lineEndContext="#stay">
+        <RegExpr String="^\s*(?:mysql&gt;|MariaDB\s*\[[^]]*\]&gt;|-&gt;|'&gt;|&quot;&gt;|&#96;&gt;|/\*&gt;)" attribute="Prompt" context="Query"/>
+        <RegExpr String="^\s*\+(?:[-=]+\+)+\s*$" attribute="Border" context="#stay"/>
+        <RegExpr String="^\s*\|" attribute="Border" context="Cells"/>
+        <RegExpr String="^\s*\d+(?= rows? in set\b)" attribute="Value" context="Status"/>
+      </context>
+      <context name="Cells" attribute="Output" lineEndContext="#pop">
+        <RegExpr String="[A-Za-z_][A-Za-z_0-9]*(?=\s*\()" attribute="Function" context="#stay"/>
+        <RegExpr String="\b\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}:\d{2}(?:\.\d+)?)?|\b\d{2}:\d{2}:\d{2}(?:\.\d+)?|\b\d+(?:\.\d+)?\b" attribute="Value" context="#stay"/>
+        <DetectChar char="|" attribute="Border" context="#stay"/>
+      </context>
+      <context name="Status" attribute="Output" lineEndContext="#pop">
+        <RegExpr String="\bin set\b" attribute="Keyword" context="#stay"/>
+        <RegExpr String="\b\d+(?:\.\d+)?\b" attribute="Value" context="#stay"/>
+      </context>
+      <context name="Query" attribute="Output" lineEndContext="#pop">
+        <IncludeRules context="##MySQL Query"/>
+      </context>
+    </contexts>
+    <itemDatas>
+      <itemData name="Output" defStyleNum="dsNormal"/>
+      <itemData name="Border" defStyleNum="dsCommentVar"/>
+      <itemData name="Value" defStyleNum="dsDecVal"/>
+      <itemData name="Function" defStyleNum="dsFunction"/>
+      <itemData name="Keyword" defStyleNum="dsKeyword"/>
+      <itemData name="Prompt" defStyleNum="dsAnnotation"/>
+    </itemDatas>
+  </highlighting>
+</language>

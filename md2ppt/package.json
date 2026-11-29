@@ -1,0 +1,12 @@
+{
+  "name": "study-marp",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "pptx": "marp --pptx",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@marp-team/marp-cli": "4.5.1"
+  }
+}
