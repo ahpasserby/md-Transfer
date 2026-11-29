@@ -7,7 +7,7 @@
 在 macOS（已安装 Homebrew）或 Debian 12/13（amd64、arm64）上，用 Git 克隆项目并运行安装脚本。
 
 ```sh
-git clone --depth 1 --branch v1.2.0 https://github.com/ahpasserby/md-Transfer.git
+git clone --depth 1 --branch v1.2.1 https://github.com/ahpasserby/md-Transfer.git
 cd md-Transfer
 ./install.sh
 export PATH="$HOME/.local/bin:$PATH"

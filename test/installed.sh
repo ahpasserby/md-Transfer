@@ -15,7 +15,9 @@ cat > '课堂 Notes/示例.md' <<'MD'
 
 English 示例及 `inlineCode`
 
-~~~sql
+~~~sh
+mysql> CREATE TABLE t(
+    -> age INT);
 mysql> SELECT 25;
 ~~~
 
@@ -53,6 +55,14 @@ with ZipFile("演示.pptx") as slides:
         runs = root.findall(".//{*}sp/{*}txBody/{*}p/{*}r/{*}t")
         editable = "".join(normalize("NFKC", "".join(run.text or "" for run in runs)).split())
         assert all(word in editable for word in expected), (i, editable, expected)
+        if i == 1:
+            by_color = {}
+            for run in root.findall(".//{*}sp/{*}txBody/{*}p/{*}r"):
+                rgb = run.find("{*}rPr/{*}solidFill/{*}srgbClr")
+                if rgb is not None:
+                    by_color.setdefault(rgb.get("val").upper(), []).append(run.findtext("{*}t", ""))
+            for color, token in [("C792EA", "CREATETABLE"), ("82AAFF", "INT"), ("7FDBCA", "->")]:
+                assert token in "".join("".join(by_color.get(color, [])).split()), (color, token, by_color)
 pdf = Path("课堂 Notes/示例.pdf")
 info = check_output(["pdfinfo", pdf], text=True)
 assert re.search(r"^Pages:\s+1$", info, re.MULTILINE) and "(A4)" in info

@@ -42,6 +42,7 @@ section :not(pre) > code { font-family: var(--study-code-fonts, monospace); }
 section pre, section pre code {
   box-sizing: border-box;
   font: 16px/20px var(--study-code-fonts, monospace);
+  font-variant-ligatures: none;
   white-space: break-spaces;
   overflow-wrap: anywhere;
   tab-size: 4;

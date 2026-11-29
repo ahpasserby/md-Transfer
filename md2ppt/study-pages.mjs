@@ -1,3 +1,5 @@
+import { prepareMySqlSession, hasMySqlPrompt } from './mysql-session.mjs'
+
 // The 720px slide has 36px of padding at each edge.
 const pageHeight = 648
 const columnChars = 55 // 572px column minus 24px padding, at 16px monospace
@@ -114,7 +116,7 @@ function takeCode(lines, start, maxRows) {
   let boundary = start
   while (end < lines.length) {
     // Prefer a new query or a paragraph boundary over cutting through a result table.
-    if (end > start && (/^\s*mysql>\s/i.test(lines[end]) || (!lines[end - 1].trim() && lines[end].trim()))) boundary = end
+    if (end > start && (hasMySqlPrompt(lines[end]) || (!lines[end - 1].trim() && lines[end].trim()))) boundary = end
     const cost = rows(lines[end], columnChars)
     if (end > start && used + cost > maxRows) break
     used += cost
@@ -172,8 +174,8 @@ function layoutSection(state, title, blocks, chapter, emit) {
   function placeCode(prefix, block) {
     const token = block[0]
     const lines = codeLines(token)
-    const language = token.info.trim().split(/\s+/)[0].toUpperCase() || '代码'
-    const mysqlSession = /^(sql|mysql)$/i.test(language) && /^\s*mysql>/m.test(token.content)
+    const lang = token.info.trim().split(/\s+/)[0]
+    const language = token.meta?.mysqlLines ? 'MySQL' : lang.toUpperCase() || '代码'
     const codeHeight = estimate(block)
     let prefixHeight = prefix.reduce((n, b) => n + estimate(b), 0)
     // If only the code fits a fresh column, leave its caption immediately before it.
@@ -189,7 +191,7 @@ function layoutSection(state, title, blocks, chapter, emit) {
       const budget = Math.max(1, Math.floor((capacity - used - prefixHeight - codeChrome) / codeLineHeight))
       const end = takeCode(lines, start, budget)
       const piece = Object.assign(new state.Token(token.type, token.tag, token.nesting), token)
-      if (mysqlSession) piece.info = 'mysql-session'
+      if (token.meta?.mysqlLines) piece.meta = { ...token.meta, mysqlLines: token.meta.mysqlLines.slice(start, end) }
       piece.content = lines.slice(start, end).join('\n')
       if (end < lines.length || token.content.endsWith('\n')) piece.content += '\n'
       const caption = language + (start ? ' · 续 · ' : ' · ') + (start + 1) + '–' + end
@@ -246,6 +248,9 @@ function paginate(md, state) {
     title = []
     blocks = []
   }
+  for (const token of state.tokens) {
+    if (codeTypes.has(token.type)) prepareMySqlSession(md, token)
+  }
   for (const block of rootBlocks(state.tokens)) {
     const token = block[0]
     if (token.type === 'front_matter') { output.push(...block); continue }
@@ -280,18 +285,18 @@ export function studyPages(md, fontStyle) {
   // Column pagination counts wrapped lines at a fixed size instead.
   for (const type of codeTypes) {
     const render = md.renderer.rules[type]
-    md.renderer.rules[type] = (...args) => render(...args).replace(
-      /^<pre is="marp-pre" data-auto-scaling="downscale-only"/, '<pre')
+    md.renderer.rules[type] = (tokens, index, options, env, self) => {
+      const token = tokens[index]
+      if (token.meta?.mysqlLines) {
+        const html = token.meta.mysqlLines.join('\n') + (token.content.endsWith('\n') ? '\n' : '')
+        options = { ...options, highlight: () => html }
+      }
+      return render(tokens, index, options, env, self).replace(
+        /^<pre is="marp-pre" data-auto-scaling="downscale-only"/, '<pre')
+    }
   }
   const highlight = md.options.highlight
-  md.options.highlight = (code, lang, attrs) => {
-    if (lang !== 'mysql-session') return highlight?.(code, lang, attrs) || ''
-    return code.split('\n').map(line => {
-      const query = /^(\s*(?:mysql>|->)\s?)(.*)$/.exec(line)
-      if (!query) return md.utils.escapeHtml(line)
-      const sql = highlight?.(query[2], 'sql', '') || md.utils.escapeHtml(query[2])
-      return '<span class="study-prompt">' + md.utils.escapeHtml(query[1]) + '</span>' + sql
-    }).join('\n')
-  }
+  md.options.highlight = (code, lang, attrs) =>
+    highlight?.(code, /^(mysql|mariadb)$/i.test(lang) ? 'sql' : lang, attrs) || ''
   md.core.ruler.after('block', 'study_pages', state => paginate(md, state))
 }

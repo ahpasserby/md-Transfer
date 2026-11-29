@@ -90,3 +90,38 @@ test('when only the code fits an empty column, its caption stays immediately bef
   assert.match(right, /TEXT · 1–27/)
   assert.ok(right.includes(lines.join('\n')))
 })
+
+test('shell transcripts highlight SQL input, shell commands and literal result rows separately', async t => {
+  const slides = await renderSlides(t, [
+    '# 终端', [
+      '~~~sh', 'root@host:~# echo ready', 'mysql> create table student(',
+      '    -> name varchar(32),', '    -> age int);',
+      "mysql> insert into student values ('张三', 20);",
+      'mysql> select * from student;', '| select <&> |', '1 row in set', '~~~',
+    ].join('\n'),
+    '~~~sh\necho "mysql> select";\n~~~',
+    '~~~\nMariaDB [demo]> USE demo;\n~~~',
+    '~~~python\n"""\nmysql> select demo;\n"""\n~~~',
+  ])
+  const html = slides.join('')
+  assert.match(html, /MySQL · 1–8/)
+  for (const keyword of ['create table', 'insert into', 'values', 'select', 'from', 'USE']) {
+    assert.ok(html.includes('<span class="hljs-keyword">' + keyword + '</span>'), keyword)
+  }
+  assert.match(html, /class="study-prompt"> {4}-&gt; <\/span>name <span class="hljs-type">varchar<\/span>\(<span class="hljs-number">32/)
+  assert.match(html, /class="study-prompt">root@host:~# <\/span><span class="hljs-built_in">echo/)
+  assert.match(html, /\| select &lt;&amp;&gt; \|\n1 row in set/)
+  assert.match(html, /<code class="language-sh">/)
+  assert.match(html, /<code class="language-python">/)
+  assert.equal((html.match(/<code class="language-mysql-session">/g) || []).length, 2)
+})
+
+test('multiline SQL strings keep their highlighting and prompts across slide columns', async t => {
+  const lines = ["mysql> SELECT 'first", ...Array.from({length: 65}, (_, i) => "    '> line" + i), "    '> last';"]
+  const slides = await renderSlides(t, ['# Continues', '~~~bash\n' + lines.join('\n') + '\n~~~'])
+  const blocks = slides.flatMap(slide => [...slide.matchAll(/<code class="language-mysql-session">([\s\S]*?)<\/code>/g)].map(m => m[1]))
+  assert.ok(blocks.length > 1)
+  assert.match(blocks[1], /^<span class="study-prompt">[^<]+<\/span><span class="hljs-string">line\d+/)
+  const text = blocks.join('').replace(/<[^>]+>/g, '').replaceAll('&gt;', '>').replace(/&#(?:x27|39);/g, "'")
+  assert.equal(text, lines.join('\n') + '\n')
+})
