@@ -1,4 +1,9 @@
 #!/bin/sh
 script_path=$(realpath "$0") || exit 1
 project_dir=$(dirname "$script_path")
-exec "$project_dir/node_modules/.bin/marp" --config-file "$project_dir/marp.config.mjs" --pptx "$@"
+# LibreOffice's macOS headless importer needs the system font directories to size text boxes.
+if [ "$(uname -s)" = Darwin ] && [ -z "${FONTCONFIG_FILE:-}" ] && command -v brew >/dev/null 2>&1; then
+  fontconfig_file="$(brew --prefix)/etc/fonts/fonts.conf"
+  if [ -r "$fontconfig_file" ]; then export FONTCONFIG_FILE="$fontconfig_file"; fi
+fi
+exec "$project_dir/node_modules/.bin/marp" --config-file "$project_dir/marp.config.mjs" --pptx --pptx-editable "$@"

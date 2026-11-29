@@ -29,7 +29,7 @@ print("night owl")
 MD
 md2ppt '课堂 Notes/示例.md' -o '演示.pptx'
 md2pdf '课堂 Notes/示例.md'
-# PPTX stores images. Chromium can report the fonts it actually used for each text run.
+# Check the fonts used by the Marp browser as well as the exported documents.
 chromium=${TEST_CHROMIUM:-$(command -v chromium || true)}
 if [[ -n $chromium ]]; then
   "$project/md2ppt/node_modules/.bin/marp" --config-file "$project/md2ppt/marp.config.mjs" \
@@ -39,12 +39,20 @@ fi
 python3 - <<'PY'
 from pathlib import Path
 from subprocess import check_output
+from xml.etree import ElementTree as ET
 from zipfile import ZipFile
+from unicodedata import normalize
 import re
 
 with ZipFile("演示.pptx") as slides:
     assert slides.testzip() is None
     assert len([n for n in slides.namelist() if re.fullmatch(r"ppt/slides/slide\d+\.xml", n)]) == 2
+    for i, expected in enumerate([("第一节", "Typography", "English", "示例", "SELECT25;"),
+                                  ("第二节", 'print("nightowl")')], start=1):
+        root = ET.fromstring(slides.read(f"ppt/slides/slide{i}.xml"))
+        runs = root.findall(".//{*}sp/{*}txBody/{*}p/{*}r/{*}t")
+        editable = "".join(normalize("NFKC", "".join(run.text or "" for run in runs)).split())
+        assert all(word in editable for word in expected), (i, editable, expected)
 pdf = Path("课堂 Notes/示例.pdf")
 info = check_output(["pdfinfo", pdf], text=True)
 assert re.search(r"^Pages:\s+1$", info, re.MULTILINE) and "(A4)" in info

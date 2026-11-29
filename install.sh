@@ -35,6 +35,9 @@ if [[ $platform == mac && -d /Library/TeX/texbin ]]; then export PATH="$PATH:/Li
 if [[ $platform == mac ]]; then
   have fc-list || brew install fontconfig
   if [[ -z $(fc-list -f '%{family}' ':family=JetBrains Mono') ]]; then brew install --cask font-jetbrains-mono; fi
+  if ! have soffice && [[ ! -x /Applications/LibreOffice.app/Contents/MacOS/soffice && ! -x ${SOFFICE_PATH:-} ]]; then
+    brew install --cask libreoffice
+  fi
   recent_node || brew install node
   recent_pandoc || brew install pandoc
   have "$tex" || brew install --cask mactex-no-gui
@@ -50,7 +53,7 @@ else
   [[ -f /etc/debian_version ]] || die "The Linux installer requires Debian with apt."
   packages=()
   recent_node || packages+=(nodejs npm)
-  for pkg in texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-recommended lmodern fontconfig fonts-jetbrains-mono fonts-texgyre fonts-noto-cjk ca-certificates; do
+  for pkg in libreoffice-impress texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-recommended lmodern fontconfig fonts-jetbrains-mono fonts-texgyre fonts-noto-cjk ca-certificates; do
     if [[ $(dpkg-query -W -f='${db:Status-Status}' "$pkg" 2>/dev/null || true) != installed ]]; then packages+=("$pkg"); fi
   done
   if [[ -z $browser ]] && ! have chromium && ! have google-chrome && ! have firefox; then packages+=(chromium); fi
